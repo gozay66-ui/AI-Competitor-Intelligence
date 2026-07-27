@@ -71,8 +71,8 @@ export default function ResearchLayout({ children }: { children: React.ReactNode
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center bg-background"><p className="font-heading neon-text-cyan animate-pulse">LOADING...</p></div>;
   }
-
-  if (!isAuthenticated) {
+  const DEV_MODE = true;
+  if (!isAuthenticated && !DEV_MODE) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
