@@ -1,6 +1,8 @@
 # Dependencies
 **/node_modules
 .pnpm-store/
+.npm-cache/
+.playwright-browsers/
 
 # Build outputs
 dist/

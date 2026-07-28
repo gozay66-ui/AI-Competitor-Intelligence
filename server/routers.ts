@@ -13,6 +13,7 @@ import {
 import { invokeLLM } from "./_core/llm";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { runResearch } from "./research";
 
 export const appRouter = router({
   system: systemRouter,
@@ -22,6 +23,24 @@ export const appRouter = router({
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
       return { success: true } as const;
+    }),
+  }),
+
+  research: router({
+    start: publicProcedure.input(z.object({
+      instagramUrl: z.string().url(),
+      googleMapsUrl: z.string().url(),
+      periodDays: z.union([z.literal(30), z.literal(90), z.literal(180)]),
+    })).mutation(async ({ input }) => {
+      try {
+        return await runResearch(input);
+      } catch (error) {
+        if (error instanceof TRPCError) throw error;
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: error instanceof Error ? error.message : "Riset tidak dapat dimulai.",
+        });
+      }
     }),
   }),
 
